@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "svelte", "vite/client"]
+  },
+  "include": ["src", "pages", "middleware", "vite.config.ts", "void.config.ts", ".void/**/*.d.ts"]
+}

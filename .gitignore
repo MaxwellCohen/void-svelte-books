@@ -1,0 +1,10 @@
+node_modules
+dist
+.void
+.env
+.env.*
+!.env.example
+feature-tests/report
+test-results
+*.log
+.void-wrangler.jsonc
