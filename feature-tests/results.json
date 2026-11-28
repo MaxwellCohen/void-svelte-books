@@ -1,8 +1,8 @@
 {
   "framework": "void-svelte",
   "repo": "void-svelte-books",
-  "commit": "ee8d4f719891751a443c495890689a34023173e4",
-  "ranAt": "2026-11-28T17:49:12.289Z",
+  "commit": "dfb1195eb82df40588494f3d1b507456073682d9",
+  "ranAt": "2026-11-28T17:50:32.809Z",
   "results": {
     "css-inlining": {
       "claimedLabel": "first-party",
@@ -36,21 +36,21 @@
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "@void/svelte <Link prefetch=\"hover\">. https://void.cloud/reference/api/pages#prefetching",
-      "evidence": "Link prefetch=\"hover\": 1 request(s) for /feature-tests/route-prefetching/target 14ms before click; 1 target request(s) total, client-side navigation",
+      "evidence": "Link prefetch=\"hover\": 1 request(s) for /feature-tests/route-prefetching/target 26ms before click; 1 target request(s) total, client-side navigation",
       "test": "feature-tests/specs/route-prefetching.mjs"
     },
     "islands": {
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "Void island page (islands.island.svelte) + import Counter from './_IslandCounter.svelte' with { island: 'load' }. https://void.cloud/guide/pages-routing/islands",
-      "evidence": "islands.island.svelte + import … with { island: 'load' }: counter hydrated and reached 2; 9 JS file(s) (preload-helper-DdBB-4Xk.js, islands-client-B0Ws5xT2.js, serialize-BmB4BfKu-DI9dabdO.js, client-B8xc1w2T.js, _IslandCounter-CRpN6K0Z.js, _IslandCounter-PmSqWwfJ.js, disclose-version-BHto9UGG.js, index-client-CfCTcjd2.js, index-client-BJbHzWqH.js), none contain the static marker",
+      "evidence": "islands.island.svelte + import … with { island: 'load' }: counter hydrated and reached 2; 9 JS file(s) (preload-helper-DdBB-4Xk.js, islands-client-h1XGlHE5.js, serialize-BmB4BfKu-DI9dabdO.js, client--E5YJ07J.js, _IslandCounter-CRpN6K0Z.js, disclose-version-BHto9UGG.js, _IslandCounter-PmSqWwfJ.js, index-client-CfCTcjd2.js, index-client-BJbHzWqH.js), none contain the static marker",
       "test": "feature-tests/specs/islands.mjs"
     },
     "render-modes": {
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "void.config.ts output: 'static' (build-time prerender) + `export const prerender = false` (SSR) + `export const ssr = false` (CSR) in .server.ts. https://void.cloud/guide/ssg , https://void.cloud/guide/pages-routing/overview",
-      "evidence": "prerender: dist/client/feature-tests/render-modes/prerendered.html with build-time stamp 2026-11-28T17:48:40.352Z (node server re-renders it per request (2026-11-28T17:48:50.084Z vs 2026-11-28T17:48:50.088Z, build 2026-11-28T17:48:40.352Z)); ssr (prerender=false) 2026-11-28T17:48:49.848Z -> 2026-11-28T17:48:49.876Z; csr (ssr=false) shell has no content, browser rendered 2026-11-28T17:48:50.060Z",
+      "evidence": "prerender: dist/client/feature-tests/render-modes/prerendered.html with build-time stamp 2026-11-28T17:49:57.963Z (node server re-renders it per request (2026-11-28T17:50:07.808Z vs 2026-11-28T17:50:07.813Z, build 2026-11-28T17:49:57.963Z)); ssr (prerender=false) 2026-11-28T17:50:07.455Z -> 2026-11-28T17:50:07.483Z; csr (ssr=false) shell has no content, browser rendered 2026-11-28T17:50:07.749Z",
       "test": "feature-tests/specs/render-modes.mjs"
     },
     "reactivity": {
@@ -85,14 +85,14 @@
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "Void loader `defer()` deferred prop streamed in the same response. https://void.cloud/guide/pages-routing/loaders#deferred-props",
-      "evidence": "one response, 2 chunks: shell with fast value at 14ms, deferred value at 1519ms; browser swapped #slow to \"slow-done\"",
+      "evidence": "one response, 2 chunks: shell with fast value at 17ms, deferred value at 1518ms; browser swapped #slow to \"slow-done\"",
       "test": "feature-tests/specs/streaming-ssr.mjs"
     },
     "early-hints": {
       "claimedLabel": "manual",
       "status": "pass",
       "method": "Void sends no 103 / Link header; hand-written middleware/10.early-hints.ts copies stylesheet + modulepreload URLs into a Link header. https://void.cloud/guide/server-routing#middleware",
-      "evidence": "Void default (/): 0 103 response(s), Link header absent; /feature-tests/early-hints: hand-written middleware sends Link with 7 preload/modulepreload entries (no 103: Hono responses on @hono/node-server cannot send one)",
+      "evidence": "Void default (/): 0 103 response(s), Link header absent; /feature-tests/early-hints: hand-written middleware sends Link with 7 preload/modulepreload entries; no 103 (Void documents no Early Hints API)",
       "test": "feature-tests/specs/early-hints.mjs"
     }
   }
