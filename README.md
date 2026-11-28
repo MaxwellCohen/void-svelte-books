@@ -17,6 +17,13 @@ npm start             # node dist/ssr/index.js on PORT (default 4330), loads .en
 `void.config.ts` sets `target: "node"`, so the build is a `@hono/node-server` app you can run locally
 (the Void default target is Cloudflare Workers). `npm run preview` (`vite preview`) also works.
 
+## Feature tests
+
+`npm run test:features` builds, serves the production build on port 4331 and writes
+`feature-tests/results.json`. See [feature-tests/README.md](feature-tests/README.md). This branch
+sets `output: "static"`, so pages without request data are prerendered; the book pages opt out with
+`export const prerender = false`.
+
 ## Layout
 
 - `pages/layout.svelte`: sidebar, search header, theme provider.

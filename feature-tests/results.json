@@ -1,0 +1,99 @@
+{
+  "framework": "void-svelte",
+  "repo": "void-svelte-books",
+  "commit": "ee8d4f719891751a443c495890689a34023173e4",
+  "ranAt": "2026-11-28T17:49:12.289Z",
+  "results": {
+    "css-inlining": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Svelte built-in <svelte:options css=\"injected\" /> (compiler inlines component CSS as <style> in SSR head) + Void `export const layout = false` to drop the app stylesheet. Void documents no CSS inlining. https://svelte.dev/docs/svelte/svelte-options , https://void.cloud/guide/pages-routing/layouts",
+      "evidence": "inline <style id=svelte-…> (77 chars) holds the .ft-css-inline-marker rule; 0 <link rel=stylesheet> on the page",
+      "test": "feature-tests/specs/css-inlining.mjs"
+    },
+    "font-optimization": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "@fontsource-variable/geist (self-hosted, font-display: swap) + <svelte:head> <link rel=preload as=font> using a Vite ?url import. Void has no font API. https://fontsource.org/docs/getting-started/install , https://void.cloud/guide/pages-routing/head",
+      "evidence": "preload as=font /assets/geist-latin-wght-normal-BgDaEnEv.woff2; 5 Geist @font-face, all font-display:swap; 1 same-origin font request(s) incl. the preloaded file; 0 Google Fonts requests",
+      "test": "feature-tests/specs/font-optimization.mjs"
+    },
+    "image-pipeline": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "@unpic/svelte <Image cdn=\"ipx\" layout=\"fixed\"> + ipx/sharp behind a Void route (routes/ipx/[...path].ts). Void has no image API. https://unpic.pics/img/svelte , https://void.cloud/guide/server-routing",
+      "evidence": "srcset 800,1600w; <img width=800 height=500>; offscreen loading=lazy (loaded before scroll: false); /ipx/f_webp,s_800x500/ft/photo.jpg -> image/webp 12220 B from ipx/sharp",
+      "test": "feature-tests/specs/image-pipeline.mjs"
+    },
+    "caching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config.ts routing.headers Cache-Control on a routes/ endpoint, verified by browser HTTP cache reuse. ISR (`revalidate`) is Cloudflare-only and not used on target node. https://void.cloud/guide/edge/headers , https://void.cloud/guide/edge/revalidation",
+      "evidence": "routing.headers sets \"public, max-age=5\" on /feature-tests/caching/data; browser counter 2 -> 2 (same timestamp) within TTL, 3 after 6s. Void ISR (revalidate) is Cloudflare-only, so not used on node",
+      "test": "feature-tests/specs/caching.mjs"
+    },
+    "route-prefetching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "@void/svelte <Link prefetch=\"hover\">. https://void.cloud/reference/api/pages#prefetching",
+      "evidence": "Link prefetch=\"hover\": 1 request(s) for /feature-tests/route-prefetching/target 14ms before click; 1 target request(s) total, client-side navigation",
+      "test": "feature-tests/specs/route-prefetching.mjs"
+    },
+    "islands": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Void island page (islands.island.svelte) + import Counter from './_IslandCounter.svelte' with { island: 'load' }. https://void.cloud/guide/pages-routing/islands",
+      "evidence": "islands.island.svelte + import … with { island: 'load' }: counter hydrated and reached 2; 9 JS file(s) (preload-helper-DdBB-4Xk.js, islands-client-B0Ws5xT2.js, serialize-BmB4BfKu-DI9dabdO.js, client-B8xc1w2T.js, _IslandCounter-CRpN6K0Z.js, _IslandCounter-PmSqWwfJ.js, disclose-version-BHto9UGG.js, index-client-CfCTcjd2.js, index-client-BJbHzWqH.js), none contain the static marker",
+      "test": "feature-tests/specs/islands.mjs"
+    },
+    "render-modes": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config.ts output: 'static' (build-time prerender) + `export const prerender = false` (SSR) + `export const ssr = false` (CSR) in .server.ts. https://void.cloud/guide/ssg , https://void.cloud/guide/pages-routing/overview",
+      "evidence": "prerender: dist/client/feature-tests/render-modes/prerendered.html with build-time stamp 2026-11-28T17:48:40.352Z (node server re-renders it per request (2026-11-28T17:48:50.084Z vs 2026-11-28T17:48:50.088Z, build 2026-11-28T17:48:40.352Z)); ssr (prerender=false) 2026-11-28T17:48:49.848Z -> 2026-11-28T17:48:49.876Z; csr (ssr=false) shell has no content, browser rendered 2026-11-28T17:48:50.060Z",
+      "test": "feature-tests/specs/render-modes.mjs"
+    },
+    "reactivity": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Svelte 5 runes ($state) via @void/svelte; component script runs once. https://svelte.dev/docs/svelte/$state",
+      "evidence": "3 clicks -> #ft-count \"3\"; render counter stayed 1; 3 DOM mutation(s), all on #ft-count",
+      "test": "feature-tests/specs/reactivity.mjs"
+    },
+    "bundle-analysis": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "rollup-plugin-visualizer in vite.config.ts behind ANALYZE=1 (client environment only). Void documents no analyzer. https://github.com/btd/rollup-plugin-visualizer",
+      "evidence": "ANALYZE=1 vite build wrote dist/stats/client.html (316 KB treemap, lists pages/feature-tests modules)",
+      "test": "feature-tests/specs/bundle-analysis.mjs"
+    },
+    "third-party-scripts": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Hand-written deferred tag through Void defineHead({ script: [{ src, defer: '' }] }); Void has no third-party script API (no Partytown integration). https://void.cloud/guide/pages-routing/head",
+      "evidence": "<script src=\"/ft/fake-third-party.js\" defer=\"\"> in <head> via defineHead script; it set window.__fakeThirdParty with document.readyState=\"interactive\" (ran after parsing)",
+      "test": "feature-tests/specs/third-party-scripts.mjs"
+    },
+    "multi-host-deployment": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config.ts `target` ('node' | 'bun' | 'deno' | 'cloudflare'), switched by VOID_TARGET env. https://void.cloud/reference/config#target , https://void.cloud/integrations/nodejs-bun-deno",
+      "evidence": "4 targets built (cloudflare, bun, deno, node): cloudflare -> dist/ssr/wrangler.json+dist/client (Workers entry); bun FAILED: ReferenceError: Bun is not defined; bun(output:server) -> dist/ssr/index.js+dist/client (Bun.serve), bun serves / 200; deno FAILED: ReferenceError: Deno is not defined; deno(output:server) -> dist/ssr/index.js+dist/client (Deno.serve); node -> dist/ssr/index.js+dist/client (node-server)",
+      "test": "feature-tests/specs/multi-host-deployment.mjs"
+    },
+    "streaming-ssr": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Void loader `defer()` deferred prop streamed in the same response. https://void.cloud/guide/pages-routing/loaders#deferred-props",
+      "evidence": "one response, 2 chunks: shell with fast value at 14ms, deferred value at 1519ms; browser swapped #slow to \"slow-done\"",
+      "test": "feature-tests/specs/streaming-ssr.mjs"
+    },
+    "early-hints": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Void sends no 103 / Link header; hand-written middleware/10.early-hints.ts copies stylesheet + modulepreload URLs into a Link header. https://void.cloud/guide/server-routing#middleware",
+      "evidence": "Void default (/): 0 103 response(s), Link header absent; /feature-tests/early-hints: hand-written middleware sends Link with 7 preload/modulepreload entries (no 103: Hono responses on @hono/node-server cannot send one)",
+      "test": "feature-tests/specs/early-hints.mjs"
+    }
+  }
+}

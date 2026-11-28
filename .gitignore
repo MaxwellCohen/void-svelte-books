@@ -8,3 +8,5 @@ feature-tests/report
 test-results
 *.log
 .void-wrangler.jsonc
+.cloudflare
+void.lock.json

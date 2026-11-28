@@ -4,6 +4,9 @@ import { toBookFilters, toBookQuery } from '#lib/features/book/book-utils';
 import { getBooksCount, getBooksPage } from '#lib/server/books';
 import { getApiDelayMs, parseSearchParams } from '#lib/url-state';
 
+// output:'static' prerenders by default; this page reads the request, so render it per request.
+export const prerender = false;
+
 export type Props = InferProps<typeof loader>;
 
 export const loader = defineHandler(async (c) => {
