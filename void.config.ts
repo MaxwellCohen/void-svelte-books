@@ -5,7 +5,7 @@ const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=
 
 export default defineConfig({
   // Default Void target: Cloudflare Workers, deployed with `void deploy`.
-  cloudflare: { name: 'void-svelte-books', workers_dev: true, preview_urls: false },
+  cloudflare: { name: 'void-svelte-books', workers_dev: true, preview_urls: false, routes: [] },
   worker: { compatibility_date: '2026-11-01', compatibility_flags: ['nodejs_compat'] },
   head: {
     titleTemplate: '%s · Void Svelte Books',
