@@ -25,8 +25,8 @@
   "scripts": {
     "dev": "vite dev --port 4330",
     "build": "vite build",
-    "start": "PORT=${PORT:-4330} node --env-file-if-exists=.env dist/ssr/index.js",
-    "preview": "vite preview --port 4330"
+    "deploy": "void deploy --platform cloudflare",
+    "preview": "vite build && vite preview"
   },
   "imports": {
     "#lib": "./src/lib/index.ts",

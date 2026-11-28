@@ -4,8 +4,9 @@ import { defineConfig } from 'void/config';
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((t==='system'||!t)&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export default defineConfig({
-  // `node` builds dist/ssr/index.js (a @hono/node-server entry) so the production build runs locally.
-  target: 'node',
+  // Default Void target: Cloudflare Workers, deployed with `void deploy`.
+  cloudflare: { name: 'void-svelte-books' },
+  worker: { compatibility_date: '2026-11-01', compatibility_flags: ['nodejs_compat'] },
   head: {
     titleTemplate: '%s · Void Svelte Books',
     htmlAttrs: { lang: 'en' },

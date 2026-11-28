@@ -1,5 +1,7 @@
 # Void Svelte Books
 
+> `main` now builds for Cloudflare Workers (the Void default) and deploys with `void deploy`; see [Deploy](#deploy). Notes below about `target: "node"` and `npm start` describe the earlier local Node build.
+
 The Books demo (book list at `/`, detail at `/<id>`) built with [Void](https://void.cloud) 1.12 in
 Pages mode with the Svelte adapter (`@void/svelte`). Markup, styles, data layer and preview catalog
 are copied from the SvelteKit port (`svelte-books`).
@@ -41,3 +43,10 @@ file matches `.env.*` (it expects `env.ts` to document keys, which only works on
 
 - On `target: "node"`, page routes are matched before `public/` files, so the root `[id]` page
   answered `/favicon.svg` with 404. `middleware/00.public-files.ts` serves public files first.
+
+## Deploy
+
+`main` deploys to Cloudflare Workers at https://void-svelte-books.to-email-max.workers.dev with
+`void deploy` from `.github/workflows/void-deploy.yml` on every push. The workflow needs the
+`CLOUDFLARE_API_TOKEN` and `POSTGRES_URL` secrets and the `CLOUDFLARE_ACCOUNT_ID` variable.
+`POSTGRES_URL` is stored as a Worker secret; without it the app shows the preview catalog.
